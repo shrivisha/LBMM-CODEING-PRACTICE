@@ -1,0 +1,153 @@
+1Count Message Characters
+
+
+message = input("Enter a message: ")
+letters = 0
+digits = 0
+spaces = 0
+punctuation = 0
+for ch in message:
+    if ch.isalpha():
+        letters += 1
+    elif ch.isdigit():
+        digits += 1
+    elif ch.isspace():
+        spaces += 1
+    elif not ch.isalnum():
+        punctuation += 1
+print("Letters:", letters)
+print("Digits:", digits)
+print("Whitespace:", spaces)
+print("Punctuation:", punctuation)
+
+
+
+
+2. Normalize Spaces
+message = input("Enter a message: ")
+result = " ".join(message.split())
+print(result)
+
+
+
+3. Find a Substring in a Message
+message = input("Enter message: ")
+search = input("Enter search string: ")
+position = message.find(search)
+if position == -1:
+    print(-1)
+else:
+    print(position + 1)
+
+
+
+4. Find the First Non-Repeating Character
+
+
+message = input("Enter a message: ")
+found = False
+for ch in message:
+    if message.count(ch) == 1:
+        print(ch)
+        found = True
+        break
+if not found:
+    print("No non-repeating character")
+
+
+
+
+5. Check Whether Two Messages Are Anagrams
+message1 = input("Enter first message: ")
+message2 = input("Enter second message: ")
+str1 = ""
+str2 = ""
+for ch in message1:
+    if ch.isalpha():
+        str1 += ch.lower()
+for ch in message2:
+    if ch.isalpha():
+        str2 += ch.lower()
+if sorted(str1) == sorted(str2):
+    print("Anagram")
+else:
+    print("Not Anagram")
+
+
+
+6. Check for a Palindrome Phrase
+
+
+message = input("Enter a message: ")
+result = ""
+for ch in message:
+    if ch.isalnum():
+        result += ch.lower()
+if result == result[::-1]:
+    print("Palindrome")
+else:
+    print("Not Palindrome")
+
+7. Encode Repeated Characters
+
+
+message = input("Enter a message: ")
+
+result = ""
+count = 1
+
+for i in range(1, len(message)):
+    if message[i] == message[i - 1]:
+        count += 1
+    else:
+        result += message[i - 1] + str(count)
+        count = 1
+if len(message) > 0:
+    result += message[-1] + str(count)
+print(result)
+
+
+8. Censor Blocked Words
+
+
+import re
+message = input("Enter message: ")
+blocked = input("Enter blocked word: ")
+pattern = r'\b' + re.escape(blocked) + r'\b'
+result = re.sub(pattern, "[CENSORED]", message, flags=re.IGNORECASE)
+print(result)
+
+
+9. Rank Words by Frequency
+
+import re
+message = input("Enter a message: ")
+words = re.findall(r'\b\w+\b', message.lower())
+frequency = {}
+for word in words:
+    if word in frequency:
+        frequency[word] += 1
+    else:
+        frequency[word] = 1
+sorted_words = sorted(frequency.items(), key=lambda x: -x[1])
+for word, count in sorted_words:
+    print(word + ":", count)
+
+
+10. Find the Longest Substring Without Repeated Characters
+
+message = input("Enter a message: ")
+start = 0
+longest = ""
+for end in range(len(message)):
+    ch = message[end]
+    if ch in message[start:end]:
+        start = message.index(ch, start, end) + 1
+    current = message[start:end + 1]
+    if len(current) > len(longest):
+        longest = current
+print("Substring:", longest)
+print("Length:", len(longest))
+
+
+
